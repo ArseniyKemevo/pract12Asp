@@ -1,0 +1,23 @@
+using Asp.Versioning.ApiExplorer;
+using Microsoft.Extensions.Options;
+using Microsoft.OpenApi;
+using Swashbuckle.AspNetCore.SwaggerGen;
+
+namespace ApiPracticWork.Config;
+
+public class ConfigureSwaggerOptions(IApiVersionDescriptionProvider provider)
+    : IConfigureOptions<SwaggerGenOptions>
+{
+    public void Configure(SwaggerGenOptions options)
+    {
+        foreach (var description in provider.ApiVersionDescriptions)
+        {
+            options.SwaggerDoc(description.GroupName, new OpenApiInfo
+            {
+                Title = "ApiPracticWork API",
+                Version = description.ApiVersion.ToString(),
+                Description = $"Документация REST API интернет-магазина (версия {description.ApiVersion})"
+            });
+        }
+    }
+}
