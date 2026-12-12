@@ -80,7 +80,7 @@ public class ApiVersionDropdownOperationFilter : IOperationFilter
             Name = "api-version",
             In = ParameterLocation.Query,
             Required = true,
-            Description = "Версия REST API (выберите значение из списка)",
+            Description = "Версия REST API",
             Schema = new OpenApiSchema
             {
                 Type = JsonSchemaType.String,
